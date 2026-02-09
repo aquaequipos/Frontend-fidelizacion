@@ -266,8 +266,13 @@ class _DarPuntosScreenState extends State<DarPuntosScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dar Puntos'),
-        backgroundColor: Colors.blue,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         elevation: 0,
       ),

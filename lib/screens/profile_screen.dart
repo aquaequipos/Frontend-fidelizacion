@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'notificaciones_screen.dart';
+import '../widgets/theme_switcher.dart';
 
 class ProfileScreen extends StatefulWidget {
   final String? name;
@@ -27,25 +28,21 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool ofertasCorreo = true;
-  bool notificacionesApp = false;
   bool mostrarQR = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mi Perfil'),
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
         centerTitle: true,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        backgroundColor: const Color(0xFF0098FF),
+        foregroundColor: Colors.white,
         elevation: 0,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.edit),
-            onPressed: () {},
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -87,7 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     icon: Icon(mostrarQR ? Icons.qr_code : Icons.qr_code_scanner),
                     label: Text(mostrarQR ? 'Ocultar Código QR' : 'Mostrar Código QR'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: mostrarQR ? Colors.grey.shade600 : Colors.blue,
+                      backgroundColor: mostrarQR ? Colors.grey.shade600 : const Color(0xFF0098FF),
                       foregroundColor: Colors.white,
                       minimumSize: const Size(double.infinity, 50),
                       shape: RoundedRectangleBorder(
@@ -143,7 +140,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 4,
-                            color: Colors.blue,
+                            color: Color(0xFF0098FF),
                           ),
                         ),
                       ],
@@ -159,25 +156,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: 24),
               ],
               
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(double.infinity, 48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text('Guardar Cambios', style: TextStyle(fontSize: 16)),
-                ),
-              ),
+             
               const SizedBox(height: 32),
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Preferencias de Notificación', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: Text('Apariencia', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
               const SizedBox(height: 16),
               Row(
@@ -188,35 +171,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: const EdgeInsets.all(8),
-                    child: const Icon(Icons.mail, color: Colors.black54),
+                    child: const Icon(Icons.dark_mode, color: Colors.black54),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(child: Text('Recibir ofertas por correo', style: TextStyle(fontSize: 15))),
-                  Switch(
-                    value: ofertasCorreo,
-                    onChanged: (v) => setState(() => ofertasCorreo = v),
-                    thumbColor: WidgetStateProperty.all(Colors.blue),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    padding: const EdgeInsets.all(8),
-                    child: const Icon(Icons.notifications, color: Colors.black54),
-                  ),
-                  const SizedBox(width: 12),
-                  const Expanded(child: Text('Notificaciones de la aplicación', style: TextStyle(fontSize: 15))),
-                  Switch(
-                    value: notificacionesApp,
-                    onChanged: (v) => setState(() => notificacionesApp = v),
-                    thumbColor: WidgetStateProperty.all(Colors.blue),
-                  ),
+                  const Expanded(child: Text('Modo oscuro', style: TextStyle(fontSize: 15))),
+                  const ThemeSwitcher(showLabel: false),
                 ],
               ),
               const SizedBox(height: 32),
@@ -232,7 +191,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   padding: const EdgeInsets.all(8),
-                  child: Icon(Icons.notifications_active, color: Colors.blue),
+                  child: Icon(Icons.notifications_active, color: const Color(0xFF0098FF)),
                 ),
                 title: const Text('Mis Notificaciones'),
                 subtitle: const Text('Ver historial de notificaciones'),
@@ -249,19 +208,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 },
               ),
               const SizedBox(height: 8),
-              ListTile(
-                leading: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  padding: const EdgeInsets.all(8),
-                  child: const Icon(Icons.headset_mic, color: Colors.black54),
-                ),
-                title: const Text('Contactar con Soporte'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {},
-              ),
               ListTile(
                 leading: Container(
                   decoration: BoxDecoration(

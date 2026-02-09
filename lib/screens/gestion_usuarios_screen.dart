@@ -50,17 +50,6 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
     return _usuarios.where((u) => u['rol'] == _filtroRol).toList();
   }
 
-  void _mostrarDialogoAgregarUsuario() {
-    showDialog(
-      context: context,
-      builder: (context) => _DialogoAgregarUsuario(
-        onUsuarioCreado: () {
-          _cargarUsuarios();
-        },
-      ),
-    );
-  }
-
   void _mostrarDialogoEditarRol(Map<String, dynamic> usuario) {
     showDialog(
       context: context,
@@ -73,14 +62,14 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
     );
   }
 
-  Color _getColorRol(String rol) {
+  Color _getColorRol(String rol, {bool forDarkMode = false}) {
     switch (rol) {
       case 'ADMIN':
-        return Colors.purple;
+        return forDarkMode ? const Color(0xFF5B9FFF) : const Color(0xFF0027A5); // Azul más claro en oscuro
       case 'CAJERO':
-        return Colors.blue;
+        return const Color(0xFF0098FF); // Cyan
       case 'CLIENTE':
-        return Colors.green;
+        return const Color(0xFF00C4B4); // Teal
       default:
         return Colors.grey;
     }
@@ -103,8 +92,13 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Gestión de Usuarios'),
-        backgroundColor: Colors.deepPurple,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         actions: [
           IconButton(
@@ -114,18 +108,21 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _mostrarDialogoAgregarUsuario,
-        icon: const Icon(Icons.person_add),
-        label: const Text('Agregar Usuario'),
-        backgroundColor: Colors.deepPurple,
-      ),
       body: Column(
         children: [
           // Filtros por rol
           Container(
             padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  const Color.fromRGBO(0, 152, 255, 0.1),
+                  const Color.fromRGBO(0, 39, 165, 0.05),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
             child: Row(
               children: [
                 const Text('Filtrar por rol: ', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -156,10 +153,10 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildEstadistica('Total', _usuarios.length, Colors.grey),
-                _buildEstadistica('Admins', _usuarios.where((u) => u['rol'] == 'ADMIN').length, Colors.purple),
-                _buildEstadistica('Cajeros', _usuarios.where((u) => u['rol'] == 'CAJERO').length, Colors.blue),
-                _buildEstadistica('Clientes', _usuarios.where((u) => u['rol'] == 'CLIENTE').length, Colors.green),
+                _buildEstadistica('Total', _usuarios.length, Colors.grey, context),
+                _buildEstadistica('Admins', _usuarios.where((u) => u['rol'] == 'ADMIN').length, null, context, 'ADMIN'),
+                _buildEstadistica('Cajeros', _usuarios.where((u) => u['rol'] == 'CAJERO').length, null, context, 'CAJERO'),
+                _buildEstadistica('Clientes', _usuarios.where((u) => u['rol'] == 'CLIENTE').length, null, context, 'CLIENTE'),
               ],
             ),
           ),
@@ -191,7 +188,8 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
                           itemBuilder: (context, index) {
                             final usuario = _usuariosFiltrados[index];
                             final rol = usuario['rol'] ?? 'CLIENTE';
-                            final colorRol = _getColorRol(rol);
+                            final isDark = Theme.of(context).brightness == Brightness.dark;
+                            final colorRol = _getColorRol(rol, forDarkMode: isDark);
                             final iconoRol = _getIconoRol(rol);
 
                             return Card(
@@ -246,7 +244,7 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
                                 ),
                                 trailing: IconButton(
                                   icon: const Icon(Icons.edit),
-                                  color: Colors.deepPurple,
+                                  color: const Color(0xFF0098FF),
                                   onPressed: () => _mostrarDialogoEditarRol(usuario),
                                   tooltip: 'Editar rol',
                                 ),
@@ -263,6 +261,8 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
 
   Widget _buildChipFiltro(String rol) {
     final seleccionado = _filtroRol == rol;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return ChoiceChip(
       label: Text(rol),
       selected: seleccionado,
@@ -271,15 +271,19 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
           setState(() => _filtroRol = rol);
         }
       },
-      selectedColor: Colors.deepPurple,
+      selectedColor: const Color(0xFF0098FF),
+      backgroundColor: isDark ? Colors.grey[800] : Colors.white,
       labelStyle: TextStyle(
-        color: seleccionado ? Colors.white : Colors.black87,
+        color: seleccionado ? Colors.white : (isDark ? Colors.white70 : Colors.black87),
         fontWeight: seleccionado ? FontWeight.bold : FontWeight.normal,
       ),
     );
   }
 
-  Widget _buildEstadistica(String label, int cantidad, Color color) {
+  Widget _buildEstadistica(String label, int cantidad, Color? color, BuildContext context, [String? rol]) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final finalColor = color ?? (rol != null ? _getColorRol(rol, forDarkMode: isDark) : Colors.grey);
+    
     return Column(
       children: [
         Text(
@@ -287,191 +291,12 @@ class _GestionUsuariosScreenState extends State<GestionUsuariosScreen> {
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: color,
+            color: finalColor,
           ),
         ),
         Text(
           label,
           style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-        ),
-      ],
-    );
-  }
-}
-
-// Diálogo para agregar nuevo usuario
-class _DialogoAgregarUsuario extends StatefulWidget {
-  final VoidCallback onUsuarioCreado;
-
-  const _DialogoAgregarUsuario({required this.onUsuarioCreado});
-
-  @override
-  State<_DialogoAgregarUsuario> createState() => _DialogoAgregarUsuarioState();
-}
-
-class _DialogoAgregarUsuarioState extends State<_DialogoAgregarUsuario> {
-  final _formKey = GlobalKey<FormState>();
-  final _nombreController = TextEditingController();
-  final _correoController = TextEditingController();
-  String _rolSeleccionado = 'CAJERO';
-  bool _creando = false;
-
-  @override
-  void dispose() {
-    _nombreController.dispose();
-    _correoController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _crearUsuario() async {
-    if (!_formKey.currentState!.validate()) return;
-
-    setState(() => _creando = true);
-
-    try {
-      final body = {
-        'nombre': _nombreController.text.trim(),
-        'correo': _correoController.text.trim(),
-        'rol': _rolSeleccionado,
-        'estado': true,
-      };
-
-      final res = await ApiService.post('/usuario/create', body);
-
-      if (mounted) {
-        if (res.statusCode == 200 || res.statusCode == 201) {
-          Navigator.pop(context);
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('✅ Usuario creado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          widget.onUsuarioCreado();
-        } else {
-          final error = jsonDecode(res.body);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error: ${error['mensaje'] ?? 'Error desconocido'}')),
-          );
-        }
-        setState(() => _creando = false);
-      }
-    } catch (e) {
-      debugPrint('Error al crear usuario: $e');
-      if (mounted) {
-        setState(() => _creando = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Agregar Nuevo Usuario'),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: _nombreController,
-                decoration: const InputDecoration(
-                  labelText: 'Nombre completo',
-                  prefixIcon: Icon(Icons.person),
-                  border: OutlineInputBorder(),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'El nombre es requerido';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _correoController,
-                decoration: const InputDecoration(
-                  labelText: 'Correo electrónico',
-                  prefixIcon: Icon(Icons.email),
-                  border: OutlineInputBorder(),
-                ),
-                keyboardType: TextInputType.emailAddress,
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'El correo es requerido';
-                  }
-                  if (!value.contains('@')) {
-                    return 'Correo inválido';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                decoration: const InputDecoration(
-                  labelText: 'Rol',
-                  prefixIcon: Icon(Icons.admin_panel_settings),
-                  border: OutlineInputBorder(),
-                ),
-                initialValue: _rolSeleccionado,
-                items: const [
-                  DropdownMenuItem(value: 'ADMIN', child: Text('Administrador')),
-                  DropdownMenuItem(value: 'CAJERO', child: Text('Cajero')),
-                  DropdownMenuItem(value: 'CLIENTE', child: Text('Cliente')),
-                ],
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() => _rolSeleccionado = value);
-                  }
-                },
-              ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.blue.shade200),
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.info_outline, color: Colors.blue.shade700, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'El usuario deberá iniciar sesión con Google usando este correo',
-                        style: TextStyle(fontSize: 12, color: Colors.blue.shade700),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _creando ? null : () => Navigator.pop(context),
-          child: const Text('Cancelar'),
-        ),
-        ElevatedButton(
-          onPressed: _creando ? null : _crearUsuario,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          child: _creando
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                )
-              : const Text('Crear Usuario'),
         ),
       ],
     );
@@ -588,7 +413,7 @@ class _DialogoEditarRolState extends State<_DialogoEditarRol> {
         ElevatedButton(
           onPressed: _actualizando ? null : _actualizarRol,
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.deepPurple,
+            backgroundColor: const Color(0xFF0098FF),
             foregroundColor: Colors.white,
           ),
           child: _actualizando

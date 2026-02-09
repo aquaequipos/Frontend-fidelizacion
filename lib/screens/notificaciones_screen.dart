@@ -121,8 +121,13 @@ class _NotificacionesScreenState extends State<NotificacionesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notificaciones'),
-        backgroundColor: Colors.blue,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         actions: [
           if (_noLeidas > 0)
@@ -191,7 +196,7 @@ class _NotificacionesScreenState extends State<NotificacionesScreen> {
                                   ),
                                   child: Icon(
                                     Icons.notifications,
-                                    color: leida ? Colors.grey : Colors.blue,
+                                    color: leida ? Colors.grey : const Color(0xFF0098FF),
                                   ),
                                 ),
                                 title: Text(
@@ -227,7 +232,7 @@ class _NotificacionesScreenState extends State<NotificacionesScreen> {
                                         width: 12,
                                         height: 12,
                                         decoration: const BoxDecoration(
-                                          color: Colors.blue,
+                                          color: Color(0xFF0098FF),
                                           shape: BoxShape.circle,
                                         ),
                                       )

@@ -145,8 +145,13 @@ class _NoticiasScreenState extends State<NoticiasScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Noticias'),
-        backgroundColor: Colors.blue,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         actions: [
           IconButton(

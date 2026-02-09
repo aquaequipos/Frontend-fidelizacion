@@ -53,7 +53,14 @@ class _DetalleTemporadaScreenState extends State<DetalleTemporadaScreen> {
     
     return Scaffold(
       appBar: AppBar(
-        title: Text(t['nombre'] ?? 'Detalle de Temporada'),
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
+        foregroundColor: Colors.white,
         actions: [
           // Badge de estado en el AppBar
           Center(

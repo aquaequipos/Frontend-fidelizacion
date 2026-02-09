@@ -129,8 +129,13 @@ class _AdminNoticiasScreenState extends State<AdminNoticiasScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Gestión de Noticias'),
-        backgroundColor: Colors.deepPurple,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         actions: [
           IconButton(
@@ -165,7 +170,7 @@ class _AdminNoticiasScreenState extends State<AdminNoticiasScreen> {
                         icon: const Icon(Icons.add),
                         label: const Text('Crear Primera Noticia'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.deepPurple,
+                          backgroundColor: const Color(0xFF0098FF),
                           foregroundColor: Colors.white,
                         ),
                       ),
@@ -187,13 +192,13 @@ class _AdminNoticiasScreenState extends State<AdminNoticiasScreen> {
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: activo
-                                ? Colors.green.shade100
+                                ? const Color.fromRGBO(0, 196, 180, 0.2)
                                 : Colors.grey.shade300,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             activo ? Icons.article : Icons.article_outlined,
-                            color: activo ? Colors.green : Colors.grey,
+                            color: activo ? const Color(0xFF00C4B4) : Colors.grey,
                           ),
                         ),
                         title: Text(
@@ -216,7 +221,7 @@ class _AdminNoticiasScreenState extends State<AdminNoticiasScreen> {
                               activo ? 'Activa' : 'Inactiva',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: activo ? Colors.green : Colors.red,
+                                color: activo ? const Color(0xFF00C4B4) : const Color(0xFFE53935),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -274,7 +279,7 @@ class _AdminNoticiasScreenState extends State<AdminNoticiasScreen> {
                 ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _crearOEditarNoticia(),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
         label: const Text('Nueva Noticia'),
@@ -411,8 +416,13 @@ class _FormularioNoticiaScreenState extends State<FormularioNoticiaScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.noticia == null ? 'Nueva Noticia' : 'Editar Noticia'),
-        backgroundColor: Colors.deepPurple,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -550,7 +560,7 @@ class _FormularioNoticiaScreenState extends State<FormularioNoticiaScreen> {
                     : const Icon(Icons.save),
                 label: Text(_guardando ? 'Guardando...' : 'Guardar Noticia'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: const Color(0xFF0098FF),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),

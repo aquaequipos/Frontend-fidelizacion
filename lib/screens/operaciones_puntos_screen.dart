@@ -388,8 +388,13 @@ class _OperacionesPuntosScreenState extends State<OperacionesPuntosScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Operaciones con Puntos'),
-        backgroundColor: Colors.purple,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         elevation: 0,
       ),
@@ -504,7 +509,7 @@ class _OperacionesPuntosScreenState extends State<OperacionesPuntosScreen> {
               Container(
                 height: 300,
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.purple, width: 3),
+                  border: Border.all(color: const Color(0xFF0027A5), width: 3),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: ClipRRect(
@@ -559,7 +564,7 @@ class _OperacionesPuntosScreenState extends State<OperacionesPuntosScreen> {
                     ? null
                     : () => _buscarCliente(_codigoController.text),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
+                  backgroundColor: const Color(0xFF0027A5),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
@@ -586,8 +591,8 @@ class _OperacionesPuntosScreenState extends State<OperacionesPuntosScreen> {
                       children: [
                         CircleAvatar(
                           radius: 30,
-                          backgroundColor: Colors.purple.shade100,
-                          child: const Icon(Icons.person, size: 30, color: Colors.purple),
+                          backgroundColor: const Color(0xFFE3F2FD),
+                          child: const Icon(Icons.person, size: 30, color: Color(0xFF0098FF)),
                         ),
                         const SizedBox(width: 16),
                         Expanded(
@@ -622,7 +627,7 @@ class _OperacionesPuntosScreenState extends State<OperacionesPuntosScreen> {
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Colors.purple,
+                            color: Color(0xFF0098FF),
                           ),
                         ),
                       ],

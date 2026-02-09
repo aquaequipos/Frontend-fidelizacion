@@ -49,9 +49,14 @@ class _ProductsScreenState extends State<ProductsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(temporada != null ? temporada['nombre'] : 'Productos'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
+        foregroundColor: Colors.white,
         elevation: 0,
         actions: [
           IconButton(

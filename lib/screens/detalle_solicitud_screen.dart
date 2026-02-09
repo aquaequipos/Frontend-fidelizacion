@@ -206,8 +206,13 @@ class _DetalleSolicitudScreenState extends State<DetalleSolicitudScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Detalle de Solicitud'),
-        backgroundColor: Colors.deepPurple,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
       ),
       body: _procesando

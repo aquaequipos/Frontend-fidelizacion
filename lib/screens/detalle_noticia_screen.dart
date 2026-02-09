@@ -1,4 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_linkify/flutter_linkify.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+// Widget para mostrar imagen en pantalla completa
+class VisorImagenCompleta extends StatelessWidget {
+  final String imageUrl;
+
+  const VisorImagenCompleta({super.key, required this.imageUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.close, color: Colors.white),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Center(
+        child: InteractiveViewer(
+          minScale: 0.5,
+          maxScale: 4.0,
+          child: Image.network(
+            imageUrl,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) {
+              return const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.broken_image,
+                      size: 80,
+                      color: Colors.white54,
+                    ),
+                    SizedBox(height: 16),
+                    Text(
+                      'Error al cargar imagen',
+                      style: TextStyle(color: Colors.white54),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class DetalleNoticiaScreen extends StatelessWidget {
   final Map<String, dynamic> noticia;
@@ -59,37 +112,67 @@ class DetalleNoticiaScreen extends StatelessWidget {
               ),
               background: noticia['imagen_url'] != null &&
                       noticia['imagen_url'].toString().isNotEmpty
-                  ? Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.network(
-                          noticia['imagen_url'],
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              color: Colors.grey[300],
-                              child: const Icon(
-                                Icons.broken_image,
-                                size: 80,
-                                color: Colors.grey,
-                              ),
-                            );
-                          },
-                        ),
-                        // Gradiente para mejor legibilidad del título
-                        Container(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.transparent,
-                                Colors.black.withAlpha((0.7 * 255).toInt()),
-                              ],
+                  ? GestureDetector(
+                      onTap: () {
+                        // Mostrar imagen en pantalla completa
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => VisorImagenCompleta(
+                              imageUrl: noticia['imagen_url'],
                             ),
                           ),
-                        ),
-                      ],
+                        );
+                      },
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Image.network(
+                            noticia['imagen_url'],
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                color: Colors.grey[300],
+                                child: const Icon(
+                                  Icons.broken_image,
+                                  size: 80,
+                                  color: Colors.grey,
+                                ),
+                              );
+                            },
+                          ),
+                          // Gradiente para mejor legibilidad del título
+                          Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Colors.transparent,
+                                  Colors.black.withAlpha((0.7 * 255).toInt()),
+                                ],
+                              ),
+                            ),
+                          ),
+                          // Indicador de que es clickeable
+                          Positioned(
+                            bottom: 16,
+                            right: 16,
+                            child: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Colors.black54,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: const Icon(
+                                Icons.zoom_in,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     )
                   : Container(
                       color: Colors.blue,
@@ -112,13 +195,21 @@ class DetalleNoticiaScreen extends StatelessWidget {
                   // Fecha de publicación
                   Row(
                     children: [
-                      Icon(Icons.access_time, size: 16, color: Colors.grey[600]),
+                      Icon(
+                        Icons.access_time,
+                        size: 16,
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? Colors.grey[400]
+                            : Colors.grey[600],
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         _formatearFecha(noticia['fecha_publicacion']),
                         style: TextStyle(
                           fontSize: 14,
-                          color: Colors.grey[600],
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.grey[400]
+                              : Colors.grey[600],
                         ),
                       ),
                     ],
@@ -142,13 +233,30 @@ class DetalleNoticiaScreen extends StatelessWidget {
                   
                   const SizedBox(height: 16),
 
-                  // Contenido completo
-                  Text(
-                    noticia['contenido'] ?? 'Sin contenido',
-                    style: const TextStyle(
+                  // Contenido completo con soporte para links
+                  Linkify(
+                    onOpen: (link) async {
+                      final uri = Uri.parse(link.url);
+                      if (await canLaunchUrl(uri)) {
+                        await launchUrl(uri, mode: LaunchMode.externalApplication);
+                      } else {
+                        debugPrint('No se pudo abrir el enlace: ${link.url}');
+                      }
+                    },
+                    text: noticia['contenido'] ?? 'Sin contenido',
+                    style: TextStyle(
                       fontSize: 16,
                       height: 1.6,
-                      color: Colors.black87,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.white.withAlpha((0.9 * 255).toInt())
+                          : Colors.black87,
+                    ),
+                    linkStyle: TextStyle(
+                      fontSize: 16,
+                      height: 1.6,
+                      color: const Color(0xFF0098FF),
+                      decoration: TextDecoration.underline,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
 
@@ -159,28 +267,57 @@ class DetalleNoticiaScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.blue[50],
-                        borderRadius: BorderRadius.circular(8),
+                        gradient: LinearGradient(
+                          colors: [
+                            Theme.of(context).brightness == Brightness.dark
+                                ? const Color.fromRGBO(0, 152, 255, 0.15)
+                                : const Color.fromRGBO(0, 152, 255, 0.1),
+                            Theme.of(context).brightness == Brightness.dark
+                                ? const Color.fromRGBO(0, 39, 165, 0.1)
+                                : const Color.fromRGBO(0, 39, 165, 0.05),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFF0098FF).withAlpha((0.3 * 255).toInt()),
+                        ),
                       ),
                       child: Row(
                         children: [
-                          CircleAvatar(
-                            backgroundColor: Colors.blue,
-                            child: Text(
-                              (noticia['creador']['nombre'] ?? 'A')[0].toUpperCase(),
-                              style: const TextStyle(color: Colors.white),
-                            ),
-                          ),
+                          // Avatar con foto de perfil de Firebase
+                          noticia['creador']['photoUrl'] != null && 
+                          noticia['creador']['photoUrl'].toString().isNotEmpty
+                              ? CircleAvatar(
+                                  radius: 24,
+                                  backgroundImage: NetworkImage(
+                                    noticia['creador']['photoUrl'],
+                                  ),
+                                  backgroundColor: Colors.grey[300],
+                                )
+                              : CircleAvatar(
+                                  radius: 24,
+                                  backgroundColor: const Color(0xFF0098FF),
+                                  child: Text(
+                                    (noticia['creador']['nombre'] ?? 'A')[0].toUpperCase(),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Publicado por',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.grey,
+                                    color: Theme.of(context).brightness == Brightness.dark
+                                        ? Colors.grey[400]
+                                        : Colors.grey[600],
                                   ),
                                 ),
                                 Text(

@@ -58,11 +58,11 @@ class _SolicitudesAdminScreenState extends State<SolicitudesAdminScreen> {
   Color _getEstadoColor(String estado) {
     switch (estado) {
       case 'PENDIENTE':
-        return Colors.orange;
+        return const Color(0xFFFF9800);
       case 'APROBADA':
-        return Colors.green;
+        return const Color(0xFF00C4B4);
       case 'RECHAZADA':
-        return Colors.red;
+        return const Color(0xFFE53935);
       default:
         return Colors.grey;
     }
@@ -107,8 +107,13 @@ class _SolicitudesAdminScreenState extends State<SolicitudesAdminScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Solicitudes de Puntos'),
-        backgroundColor: Colors.deepPurple,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         actions: [
           IconButton(
@@ -122,19 +127,28 @@ class _SolicitudesAdminScreenState extends State<SolicitudesAdminScreen> {
         children: [
           // Filtros
           Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  const Color.fromRGBO(0, 152, 255, 0.1),
+                  const Color.fromRGBO(0, 39, 165, 0.05),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  _buildFiltroChip('PENDIENTE', Icons.pending, Colors.orange),
+                  _buildFiltroChip('PENDIENTE', Icons.pending, const Color(0xFFFF9800)),
                   const SizedBox(width: 8),
-                  _buildFiltroChip('APROBADA', Icons.check_circle, Colors.green),
+                  _buildFiltroChip('APROBADA', Icons.check_circle, const Color(0xFF00C4B4)),
                   const SizedBox(width: 8),
-                  _buildFiltroChip('RECHAZADA', Icons.cancel, Colors.red),
+                  _buildFiltroChip('RECHAZADA', Icons.cancel, const Color(0xFFE53935)),
                   const SizedBox(width: 8),
-                  _buildFiltroChip('TODAS', Icons.list, Colors.blue),
+                  _buildFiltroChip('TODAS', Icons.list, const Color(0xFF0027A5)),
                 ],
               ),
             ),
@@ -256,7 +270,7 @@ class _SolicitudesAdminScreenState extends State<SolicitudesAdminScreen> {
                                       // Cliente
                                       Row(
                                         children: [
-                                          const Icon(Icons.person, size: 20, color: Colors.blue),
+                                          const Icon(Icons.person, size: 20, color: Color(0xFF0098FF)),
                                           const SizedBox(width: 8),
                                           Expanded(
                                             child: Column(
@@ -291,70 +305,94 @@ class _SolicitudesAdminScreenState extends State<SolicitudesAdminScreen> {
 
                                       const SizedBox(height: 12),
 
-                                      // Monto y Puntos
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Container(
-                                              padding: const EdgeInsets.all(12),
-                                              decoration: BoxDecoration(
-                                                color: Colors.green[50],
-                                                borderRadius: BorderRadius.circular(8),
-                                              ),
-                                              child: Column(
-                                                children: [
-                                                  const Text(
-                                                    'Monto',
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.grey,
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    'Q${solicitud['monto_quetzales']}',
-                                                    style: const TextStyle(
-                                                      fontSize: 20,
-                                                      fontWeight: FontWeight.bold,
-                                                      color: Colors.green,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Container(
-                                              padding: const EdgeInsets.all(12),
-                                              decoration: BoxDecoration(
-                                                color: Colors.orange[50],
-                                                borderRadius: BorderRadius.circular(8),
-                                              ),
-                                              child: Column(
-                                                children: [
-                                                  const Text(
-                                                    'Puntos',
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.grey,
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    '${solicitud['puntos_calculados']}',
-                                                    style: const TextStyle(
-                                                      fontSize: 20,
-                                                      fontWeight: FontWeight.bold,
-                                                      color: Colors.orange,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-
-                                      const SizedBox(height: 12),
+                      // Monto y Puntos
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    const Color.fromRGBO(0, 196, 180, 0.1),
+                                    const Color.fromRGBO(0, 196, 180, 0.05),
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: Color.fromRGBO(0, 196, 180, 0.3),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Column(
+                                children: [
+                                  const Text(
+                                    'Monto',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Q${solicitud['monto_quetzales']}',
+                                    style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF00C4B4),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    const Color.fromRGBO(0, 152, 255, 0.1),
+                                    const Color.fromRGBO(0, 39, 165, 0.05),
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: Color.fromRGBO(0, 152, 255, 0.3),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Column(
+                                children: [
+                                  const Text(
+                                    'Puntos',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    '${solicitud['puntos_calculados']}',
+                                    style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF0098FF),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),                                      const SizedBox(height: 12),
 
                                       // Cajero
                                       Row(
@@ -417,27 +455,67 @@ class _SolicitudesAdminScreenState extends State<SolicitudesAdminScreen> {
 
   Widget _buildFiltroChip(String label, IconData icon, Color color) {
     final isSelected = _filtro == label;
-    return FilterChip(
-      label: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: isSelected ? Colors.white : color),
-          const SizedBox(width: 4),
-          Text(label),
-        ],
-      ),
-      selected: isSelected,
-      onSelected: (selected) {
-        setState(() {
-          _filtro = label;
-        });
-        _cargarSolicitudes();
-      },
-      selectedColor: color,
-      backgroundColor: Colors.white,
-      labelStyle: TextStyle(
-        color: isSelected ? Colors.white : color,
-        fontWeight: FontWeight.bold,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      child: Material(
+        elevation: isSelected ? 4 : 0,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          onTap: () {
+            setState(() {
+              _filtro = label;
+            });
+            _cargarSolicitudes();
+          },
+          borderRadius: BorderRadius.circular(24),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              gradient: isSelected
+                  ? LinearGradient(
+                      colors: [
+                        color,
+                        Color.fromRGBO(
+                          color.red,
+                          color.green,
+                          color.blue,
+                          0.8,
+                        ),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    )
+                  : null,
+              color: isSelected ? null : (isDark ? Colors.grey[800] : Colors.white),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: isSelected ? color : (isDark ? Colors.grey[700]! : Colors.grey[300]!),
+                width: 2,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  size: 18,
+                  color: isSelected ? Colors.white : color,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: isSelected ? Colors.white : color,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

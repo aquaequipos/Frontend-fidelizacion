@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'profile_screen.dart';
 import 'products_screen.dart';
-import 'canje_screen.dart';
 import 'admin_noticias_screen.dart';
 import 'detalle_noticia_screen.dart';
 import 'solicitudes_admin_screen.dart';
@@ -10,6 +9,7 @@ import 'gestion_usuarios_screen.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
 import '../services/notification_service.dart';
+import '../widgets/theme_switcher.dart';
 
 class HomeScreen extends StatefulWidget {
   final String? name;
@@ -173,7 +173,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              backgroundColor: Colors.deepPurple,
+              backgroundColor: const Color(0xFF0098FF),
               duration: const Duration(seconds: 5),
               behavior: SnackBarBehavior.floating,
               action: SnackBarAction(
@@ -249,10 +249,9 @@ class _HomeScreenState extends State<HomeScreen> {
       role: widget.role,
       onRefreshPoints: _cargarPuntos,
     ),
-    // Tercera pantalla depende del rol
-    widget.role == 'ADMIN' 
-      ? SolicitudesAdminScreen()
-      : CanjeScreen(),
+    // Tercera pantalla: Solicitudes (solo ADMIN)
+    if (widget.role == 'ADMIN') 
+      SolicitudesAdminScreen(),
     // Cuarta pantalla: Gestión de Usuarios (solo ADMIN)
     if (widget.role == 'ADMIN') 
       const GestionUsuariosScreen(),
@@ -274,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
-        selectedItemColor: Colors.blue,
+        selectedItemColor: const Color(0xFF0098FF),
         unselectedItemColor: Colors.grey,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
@@ -287,11 +286,12 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.shopping_bag),
             label: 'Productos',
           ),
-          // Tercera opción cambia según el rol
-          BottomNavigationBarItem(
-            icon: Icon(widget.role == 'ADMIN' ? Icons.approval : Icons.qr_code_scanner),
-            label: widget.role == 'ADMIN' ? 'Solicitudes' : 'Canje',
-          ),
+          // Tercera opción: Solicitudes (solo ADMIN)
+          if (widget.role == 'ADMIN')
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.approval),
+              label: 'Solicitudes',
+            ),
           // Cuarta opción: Usuarios (solo ADMIN)
           if (widget.role == 'ADMIN')
             const BottomNavigationBarItem(
@@ -402,8 +402,13 @@ class _DashboardViewState extends State<_DashboardView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Inicio'),
-        backgroundColor: Colors.blue,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -412,6 +417,7 @@ class _DashboardViewState extends State<_DashboardView> {
             onPressed: _onRefresh,
             tooltip: 'Refrescar',
           ),
+          const ThemeSwitcherIconButton(),
         ],
       ),
       floatingActionButton: widget.role == 'ADMIN'
@@ -429,7 +435,7 @@ class _DashboardViewState extends State<_DashboardView> {
               },
               icon: const Icon(Icons.add),
               label: const Text('Gestionar Noticias'),
-              backgroundColor: Colors.blue,
+              backgroundColor: const Color(0xFF0098FF),
               foregroundColor: Colors.white,
             )
           : null,
@@ -443,7 +449,7 @@ class _DashboardViewState extends State<_DashboardView> {
                 padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
                 child: Row(
                   children: [
-                    const Icon(Icons.article, color: Colors.blue),
+                    const Icon(Icons.article, color: Color(0xFF0098FF)),
                     const SizedBox(width: 8),
                     const Text(
                       'Últimas Noticias',

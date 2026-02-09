@@ -16,49 +16,58 @@ class LoginScreen extends StatelessWidget {
             fit: BoxFit.cover,
           ),
           Container(
+            
             color: const Color.fromRGBO(0, 0, 0, 0.4),
           ),
           Column(
+           
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const Spacer(flex: 2),
               // Logo y texto
-             const SizedBox(height: 25),
-              Image.asset(
-                'assets/logo.png',
-                height: 350,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 50.0),
+                child: Image.asset(
+                  'assets/loglogin.png',
+                  height: 280,
+                ),
               ),
-              const SizedBox(height:0 ),
-             
+              const Spacer(flex: 3),
               
-             
               // Botón Google
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                padding: const EdgeInsets.symmetric(horizontal: 60.0),
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Colors.black87,
-                    minimumSize: const Size(double.infinity, 50),
+                    minimumSize: const Size(double.infinity, 48),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   icon: Image.asset(
                     'assets/google_icon.png',
-                    height: 24,
+                    height: 20,
                   ),
-                  label: const Text('Acceder con google'),
+                  label: const Text(
+                    'Acceder con google',
+                    style: TextStyle(fontSize: 15),
+                  ),
                   onPressed: onGoogleSignIn,
                 ),
               ),
-              const SizedBox(height: 100),
-              const Text(
-                '¿Problemas para acceder? Contacta a tu supervisor.',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
+              const SizedBox(height: 60),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 40.0),
+                child: const Text(
+                  '¿Problemas para acceder?',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 32),
             ],

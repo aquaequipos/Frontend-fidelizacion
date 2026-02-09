@@ -5,6 +5,7 @@ import 'dar_puntos_screen.dart';
 import 'operaciones_puntos_screen.dart';
 import 'detalle_noticia_screen.dart';
 import '../services/api_service.dart';
+import '../widgets/theme_switcher.dart';
 
 class HomeCajeroScreen extends StatefulWidget {
   final String? name;
@@ -55,7 +56,7 @@ class _HomeCajeroScreenState extends State<HomeCajeroScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
-        selectedItemColor: Colors.blue,
+        selectedItemColor: const Color(0xFF0098FF),
         unselectedItemColor: Colors.grey,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
@@ -162,8 +163,13 @@ class _DashboardCajeroViewState extends State<_DashboardCajeroView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Inicio'),
-        backgroundColor: Colors.blue,
+        title: Image.asset(
+          'assets/loglogin.png',
+          height: 32,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF0098FF),
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -172,6 +178,7 @@ class _DashboardCajeroViewState extends State<_DashboardCajeroView> {
             onPressed: _cargarNoticias,
             tooltip: 'Refrescar',
           ),
+          const ThemeSwitcherIconButton(),
         ],
       ),
       body: RefreshIndicator(
@@ -184,7 +191,7 @@ class _DashboardCajeroViewState extends State<_DashboardCajeroView> {
                 padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
                 child: Row(
                   children: [
-                    const Icon(Icons.article, color: Colors.blue),
+                    const Icon(Icons.article, color: Color(0xFF0098FF)),
                     const SizedBox(width: 8),
                     const Text(
                       'Últimas Noticias',
